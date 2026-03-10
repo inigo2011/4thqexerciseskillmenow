@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Control Structures Practice</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        section { border: 1px solid #ccc; padding: 10px; margin-bottom: 20px; }
+        h2 { margin-top: 0; }
+        .result { margin-top: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Control Structures Practice</h1>
+
+    <section id="exercise1">
+        <h2>1. School Event Entry Check</h2>
+        <button onclick="schoolEntry()">Check Entry</button>
+        <div class="result" id="res1"></div>
+    </section>
+
+    <section id="exercise2">
+        <h2>2. Jeepney Fare Discount</h2>
+        <button onclick="jeepneyDiscount()">Check Fare</button>
+        <div class="result" id="res2"></div>
+    </section>
+
+    <section id="exercise3">
+        <h2>3. Quiz Grade Evaluator</h2>
+        <button onclick="gradeEvaluator()">Evaluate Grade</button>
+        <div class="result" id="res3"></div>
+    </section>
+
+    <section id="exercise4">
+        <h2>4. Data Promo Selector</h2>
+        <button onclick="dataPromo()">Select Promo</button>
+        <div class="result" id="res4"></div>
+    </section>
+
+    <section id="exercise5">
+        <h2>5. Vowel Counter in Your Name</h2>
+        <button onclick="countVowels()">Count Vowels</button>
+        <div class="result" id="res5"></div>
+    </section>
+
+    <section id="exercise6">
+        <h2>6. Username Validator</h2>
+        <button onclick="validateUsername()">Validate Username</button>
+        <div class="result" id="res6"></div>
+    </section>
+
+    <section id="exercise7">
+        <h2>7. Secure Login System</h2>
+        <button onclick="secureLogin()">Login</button>
+        <div class="result" id="res7"></div>
+    </section>
+
+    <script>
+        function schoolEntry() {
+            let answer = prompt("Are you wearing your school ID? (yes/no)").toLowerCase();
+            if (answer === "yes") {
+                document.getElementById("res1").innerHTML = "Welcome to the event!";
+            } else {
+                document.getElementById("res1").innerHTML = "Gawas, wa kay id";
+            }
+        }
+
+        function jeepneyDiscount() {
+            let student = prompt("Are you a student? (yes/no)").toLowerCase();
+            let senior  = prompt("Are you a senior citizen? (yes/no)").toLowerCase();
+            if (student === "yes" || senior === "yes") {
+                document.getElementById("res2").innerHTML = "You get a discounted fare.";
+            } else {
+                document.getElementById("res2").innerHTML = "You will pay the regular fare.";
+            }
+        }
+
+        function gradeEvaluator() {
+            let score = Number(prompt("Enter your quiz score (0–100):"));
+            let out;
+            if (score < 0 || score > 100) {
+                out = "Invalid score";
+            } else if (score >= 90) {
+                out = "Excellent";
+            } else if (score >= 75) {
+                out = "Good job";
+            } else if (score >= 60) {
+                out = "You passed";
+            } else {
+                out = "You need to review";
+            }
+            document.getElementById("res3").innerHTML = out;
+        }
+
+        function dataPromo() {
+            let choice = prompt("Choose A, B, or C:").toUpperCase();
+            let output;
+            switch (choice) {
+                case "A":
+                    output = "1GB for 1 day";
+                    break;
+                case "B":
+                    output = "5GB for 7 days";
+                    break;
+                case "C":
+                    output = "10GB for 30 days";
+                    break;
+                default:
+                    output = "Invalid choice.";
+            }
+            document.getElementById("res4").innerHTML = output;
+        }
+
+        function countVowels() {
+            let name = prompt("Enter your full name:").toLowerCase();
+            let count = 0;
+            for (let i = 0; i < name.length; i++) {
+                let ch = name[i];
+                if (ch === "a" || ch === "e" || ch === "i" || ch === "o" || ch === "u") {
+                    count++;
+                }
+            }
+            document.getElementById("res5").innerHTML =
+                "Your name contains " + count + " vowels.";
+        }
+
+        function validateUsername() {
+            let username = prompt("Enter a username:");
+            let hasSpace = false;
+            for (let i = 0; i < username.length; i++) {
+                if (username[i] === " ") {
+                    hasSpace = true;
+                    break;
+                }
+            }
+            let message;
+            if (hasSpace) {
+                message = "Username must not contain spaces.";
+            } else if (username.length < 6) {
+                message = "Username must be at least 6 characters.";
+            } else {
+                message = "Valid username.";
+            }
+            document.getElementById("res6").innerHTML = message;
+        }
+
+        function secureLogin() {
+            const correct = "Grade9JS";
+            let attempts = 0;
+            let message = "";
+            while (attempts < 3) {
+                let pw = prompt("Enter password:");
+                if (pw === correct) {
+                    message = "Login successful.";
+                    break;
+                }
+                attempts++;
+            }
+            if (attempts === 3 && message !== "Login successful.") {
+                message = "Account locked.";
+            }
+            document.getElementById("res7").innerHTML = message;
+        }
+    </script>
+</body>
+</html>
